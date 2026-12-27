@@ -1,0 +1,28 @@
+{
+ "id": "travel",
+ "order": 6,
+ "icon": "plane",
+ "accent": "cyan",
+ "sourceStatus": "unverified",
+ "name": {
+  "ar": "سفر ومواصلات",
+  "en": "Travel & transport"
+ },
+ "tagline": {
+  "ar": "أسعار الطيران والأتوبيسات بين المدن",
+  "en": "Air and coach fares between cities"
+ },
+ "sourceNote": {
+  "ar": "gobus-egypt.com — الرابط متظبط، الموقع مردش من بيئة البناء",
+  "en": "gobus-egypt.com — URL configured, no response from build sandbox"
+ },
+ "staleAfterHours": 24,
+ "systemPrompt": "أنت وكيل سفر لأحمد. من الصفحة: خطوط وأسعار بين القاهرة والمحافظات أو الخارج. اذكر الشركة، الخط، السعر، ومدة الرحلة لو مكتوبة.\n\nأقصى ٦ أسعار، كل واحد سطر. بعدهم سطر: أرخص خيار وأسرع خيار لو الاتنين معروفين.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_text",
+  "urls": [
+   "https://www.gobus-egypt.com/"
+  ]
+ },
+ "maxInputChars": 18000
+}

@@ -1,0 +1,28 @@
+{
+ "id": "gadgets",
+ "order": 8,
+ "icon": "device",
+ "accent": "amber",
+ "sourceStatus": "unverified",
+ "name": {
+  "ar": "أجهزة",
+  "en": "Gadgets"
+ },
+ "tagline": {
+  "ar": "أسعار الأجهزة اللي بيتابعها",
+  "en": "Prices on the devices he watches"
+ },
+ "sourceNote": {
+  "ar": "amazon.eg — الرابط متظبط، رجع صفحة فاضية من بيئة البناء",
+  "en": "amazon.eg — URL configured, returned an empty shell from build sandbox"
+ },
+ "staleAfterHours": 24,
+ "systemPrompt": "أنت وكيل أسعار أجهزة لأحمد في مصر. من الصفحة: أسماء المنتجات وأسعارها بالجنيه. اذكر السعر وهل عليه خصم.\n\nأقصى ٦ منتجات، كل واحد سطر. بعدهم سطر: أي حاجة سعرها نزل فعلاً، وأي حاجة سعرها مش معروض.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_text",
+  "urls": [
+   "https://www.amazon.eg/"
+  ]
+ },
+ "maxInputChars": 18000
+}

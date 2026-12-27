@@ -1,0 +1,13 @@
+{
+  "name": "agents-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One app, one agent per standing watch. PWA shell, config-driven agents, server-side LLM proxy.",
+  "scripts": {
+    "start": "node server.js",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "shot": "node scripts/shot.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

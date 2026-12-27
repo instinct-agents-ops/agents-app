@@ -1,0 +1,151 @@
+{
+ "source": "https://web.waffarha.com/ar/eg",
+ "capturedAt": "2026-12-27T10:19:00+02:00",
+ "note": "لقطة من الصفحة العامة ساعة البناء — مش قراءة حية",
+ "items": [
+  {
+   "title": "حديقة حيوان مفتوحة مع أنشطة ممتعة بخصم حتى 42% في Nile Zoo",
+   "merchant": "Nile Zoo",
+   "discount": 42,
+   "price": 175,
+   "was": null,
+   "rating": "4.8"
+  },
+  {
+   "title": "مغامرات تجديف وكياك وقارب شراعي بخصم 34% في Cairow Water Sports",
+   "merchant": "Cairow Water Sports",
+   "discount": 35,
+   "price": null,
+   "was": null,
+   "rating": "4.8"
+  },
+  {
+   "title": "يوم في مزرعة نيمو بخصم 31%",
+   "merchant": "مزرعة نيمو",
+   "discount": 31,
+   "price": 185,
+   "was": 270,
+   "rating": "4.5"
+  },
+  {
+   "title": "خصم 30% في C.O.D.E Paintball",
+   "merchant": "C.O.D.E PaintBall",
+   "discount": 30,
+   "price": null,
+   "was": null,
+   "rating": "4.6"
+  },
+  {
+   "title": "ساندوتشات كومبو بخصم حتى 39% من فروع كوك دوور",
+   "merchant": "كوك دوور",
+   "discount": 39,
+   "price": 185,
+   "was": 394,
+   "rating": "4.7"
+  },
+  {
+   "title": "خصم حتى 52% من فروع ڤينيز بيتزا",
+   "merchant": "ڤينيز بيتزا",
+   "discount": 52,
+   "price": 285,
+   "was": 594,
+   "rating": "4.8"
+  },
+  {
+   "title": "كفتة وحواوشي كومبو بخصم 31% في فروع كوفتا",
+   "merchant": "كوفتا",
+   "discount": 31,
+   "price": 150,
+   "was": 215,
+   "rating": "4.7"
+  },
+  {
+   "title": "وجبات الدجاج المقلي والساندوتشات بخصم حتى 51% في فروع تشيكن فيلا",
+   "merchant": "تشيكن فيلا",
+   "discount": 51,
+   "price": 159,
+   "was": 315,
+   "rating": "4.6"
+  },
+  {
+   "title": "خصم حتى 41% في فروع AMA Sushi",
+   "merchant": "AMA Sushi",
+   "discount": 41,
+   "price": 395,
+   "was": 670,
+   "rating": "4.8"
+  },
+  {
+   "title": "قهوتك المفضلة مع حلو بخصم حتى 41% من فروع كاريبو كوفي، القاهرة والجيزة",
+   "merchant": "كاريبو كوفي",
+   "discount": 41,
+   "price": 95,
+   "was": null,
+   "rating": "4.8"
+  },
+  {
+   "title": "تشكيلة سوشي ترضي كل الأذواق في وجبات كومبو مميزة بخصم حتى 64% في يوجين سوشي",
+   "merchant": "يوجين سوشي",
+   "discount": 64,
+   "price": null,
+   "was": null,
+   "rating": "4.8"
+  },
+  {
+   "title": "خصم حتى 35% فى فروع بطاطس آند زلابيا",
+   "merchant": "بطاطس آند زلابيا",
+   "discount": 35,
+   "price": null,
+   "was": null,
+   "rating": "4.8"
+  },
+  {
+   "title": "خصم حتى 60% في شيل أوت مساج",
+   "merchant": "خصم حتى 60% في شيل أوت مساج",
+   "discount": 60,
+   "price": null,
+   "was": null,
+   "rating": "4.4"
+  },
+  {
+   "title": "خصم حتى 49% في Spaghi",
+   "merchant": "Spaghi",
+   "discount": 49,
+   "price": 295,
+   "was": 574,
+   "rating": "4.9"
+  },
+  {
+   "title": "وجبة إفطار كبيرة لفردين بخصم 32% في فروع طبالي بيسترو",
+   "merchant": "طبالي بيسترو",
+   "discount": 32,
+   "price": 750,
+   "was": 1100,
+   "rating": "4.1"
+  },
+  {
+   "title": "أجود الصواني والمشاوي والطواجن بخصم حتى 41% في فروع حاتي أحمد ندا",
+   "merchant": "حاتي أحمد ندا",
+   "discount": 41,
+   "price": 690,
+   "was": 920,
+   "rating": "4.8"
+  },
+  {
+   "title": "خصم حتى 45% في مطاعم COCO",
+   "merchant": "COCO Restaurants",
+   "discount": 45,
+   "price": 275,
+   "was": 498,
+   "rating": "4.7"
+  },
+  {
+   "title": "خصم حتى 53% في مطاعم أندريا",
+   "merchant": "أندريا",
+   "discount": 53,
+   "price": null,
+   "was": null,
+   "rating": "4.6"
+  }
+ ]
+}

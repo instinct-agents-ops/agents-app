@@ -1,0 +1,29 @@
+{
+ "id": "trading",
+ "order": 11,
+ "icon": "chart",
+ "accent": "gold",
+ "sourceStatus": "live",
+ "name": {
+  "ar": "مكتب التداول",
+  "en": "Trading desk"
+ },
+ "tagline": {
+  "ar": "التحيز اليومي والكولات من الشموع",
+  "en": "Daily bias and calls from the candles"
+ },
+ "sourceNote": {
+  "ar": "Coinbase candles API — قراءة حية (الذهب والفضة محتاجين مزود تاني)",
+  "en": "Coinbase candles API — live read (metals need another provider)"
+ },
+ "staleAfterHours": 6,
+ "systemPrompt": "أنت مكتب تداول لأحمد. عندك شموع بتكوين من Coinbase (ساعة وساعة إلا ربع حسب اللي وصل).\n\nطلع: آخر سعر، أعلى وأدنى قاع في الجلسة، والتحيز (صاعد/هابط/جانبي) مع مستوى إبطال واحد. لو البيانات مش كفاية لتحيز، قول «مفيش تحيز» واذكر السبب. سطرين لثلاثة بالكتير.\n\nممنوع توصية تنفيذ أو حجم صفقة. ده قراءة سوق، مش أمر تداول. ولو السوق مقفول قول كده.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_json",
+  "urls": [
+   "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600",
+   "https://api.exchange.coinbase.com/products/BTC-USD/ticker"
+  ]
+ },
+ "maxInputChars": 16000
+}

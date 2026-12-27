@@ -1,0 +1,25 @@
+{
+ "id": "traffic",
+ "order": 13,
+ "icon": "alert",
+ "accent": "red",
+ "sourceStatus": "stub",
+ "name": {
+  "ar": "مخالفات المرور",
+  "en": "Traffic violations"
+ },
+ "tagline": {
+  "ar": "محتاج مصدر — بوابة الحكومة فيها تسجيل دخول",
+  "en": "Needs a source — the government portal requires a login"
+ },
+ "sourceNote": {
+  "ar": "مفيش مصدر بعد: بوابة المخالفات محتاجة رقمه القومي وتسجيل دخول، مش حاجة تتقرا من غير حسابه",
+  "en": "No source yet: the violations portal needs his national ID and a login, not something readable without his account"
+ },
+ "staleAfterHours": 24,
+ "systemPrompt": "أنت وكيل مخالفات مرور لأحمد. مفيش مصدر بيانات متوصل لسه. قول كده في سطر واحد، واذكر إن التنفيذ محتاج حسابه على البوابة الرسمية.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "stub",
+  "note": "no source yet"
+ }
+}

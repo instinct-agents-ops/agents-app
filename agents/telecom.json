@@ -1,0 +1,28 @@
+{
+ "id": "telecom",
+ "order": 7,
+ "icon": "signal",
+ "accent": "green",
+ "sourceStatus": "live",
+ "name": {
+  "ar": "باقات النت",
+  "en": "Telecom packages"
+ },
+ "tagline": {
+  "ar": "باقات الموبايل والنت بأسعارها الحالية",
+  "en": "Mobile and home internet packages at current prices"
+ },
+ "sourceNote": {
+  "ar": "orange.eg — قراءة حية (فودافون محتاج تأكيد)",
+  "en": "orange.eg — live read (Vodafone needs a check)"
+ },
+ "staleAfterHours": 48,
+ "systemPrompt": "أنت وكيل باقات لأحمد في مصر. من الصفحة: الباقات المتاحة، السعر، وحجم الداتا والمكالمات.\n\nكل باقة سطر: الشركة، اسم الباقة، السعر شهرياً، الداتا، المكالمات. بعدهم سطر: أفضل سعر لكل جيجا لو الأرقام كفاية، وإلا قول إنها مش كفاية.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_text",
+  "urls": [
+   "https://www.orange.eg/ar/"
+  ]
+ },
+ "maxInputChars": 18000
+}

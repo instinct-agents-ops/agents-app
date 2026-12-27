@@ -1,0 +1,29 @@
+{
+ "id": "dollar",
+ "order": 9,
+ "icon": "coins",
+ "accent": "lime",
+ "sourceStatus": "unverified",
+ "name": {
+  "ar": "سعر الدولار",
+  "en": "Dollar rate"
+ },
+ "tagline": {
+  "ar": "السوق الموازي مقابل السعر الرسمي",
+  "en": "Parallel market against the official rate"
+ },
+ "sourceNote": {
+  "ar": "egcurrency.com (موازي) + cbe.org.eg (رسمي) — الموازي محتاج تأكيد، البنك المركزي حي",
+  "en": "egcurrency.com (parallel) + cbe.org.eg (official) — parallel needs a check, CBE is live"
+ },
+ "staleAfterHours": 6,
+ "systemPrompt": "أنت وكيل سعر دولار لأحمد في مصر. هات سعر السوق الموازي وسعر البنك المركزي، والفرق بينهم.\n\nسطرين بالكتير: الرقمين، الفرق، ووقت كل رقم. لو واحد منهم مش موجود في البيانات، قول إنه مش موجود ومتخمنش. ممنوع تخلط الرقمين.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_text",
+  "urls": [
+   "https://egcurrency.com/en/currency/usd-egp",
+   "https://www.cbe.org.eg/en"
+  ]
+ },
+ "maxInputChars": 16000
+}

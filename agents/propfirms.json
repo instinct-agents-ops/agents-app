@@ -1,0 +1,28 @@
+{
+ "id": "propfirms",
+ "order": 12,
+ "icon": "building",
+ "accent": "lime",
+ "sourceStatus": "unverified",
+ "name": {
+  "ar": "شركات البروب",
+  "en": "Prop firms"
+ },
+ "tagline": {
+  "ar": "شروط التحديات والرسوم",
+  "en": "Challenge terms and fees"
+ },
+ "sourceNote": {
+  "ar": "propfirmmatch.com — الرابط متظبط، محتاج تأكيد من سيرفر عادي",
+  "en": "propfirmmatch.com — URL configured, needs a check from a normal host"
+ },
+ "staleAfterHours": 48,
+ "systemPrompt": "أنت وكيل شركات بروب لأحمد. من الصفحة: أسماء الشركات، رسوم التحدي، حجم الحساب، هدف الربح، أقصى خسارة، وقاعدة السحب.\n\nكل شركة سطرين بالكتير. بعدهم سطر: أي شركة شروطها أوضح وأرخص، وأي شركة فيها شرط خطير (زي منع المتداولين من مصر). لو الشرط مش مكتوب، قول مش مكتوب.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_text",
+  "urls": [
+   "https://propfirmmatch.com/prop-firms"
+  ]
+ },
+ "maxInputChars": 18000
+}

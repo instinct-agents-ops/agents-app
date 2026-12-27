@@ -1,0 +1,28 @@
+{
+ "id": "apartments",
+ "order": 3,
+ "icon": "home",
+ "accent": "violet",
+ "sourceStatus": "unverified",
+ "name": {
+  "ar": "شقق للإيجار",
+  "en": "Apartments"
+ },
+ "tagline": {
+  "ar": "شقق معروضة للإيجار في القاهرة بسعره الحقيقي",
+  "en": "Cairo rental listings with real prices"
+ },
+ "sourceNote": {
+  "ar": "dubizzle.com.eg — الرابط متظبط، محتاج تأكيد من سيرفر عادي (الموقع رد 503 من بيئة البناء)",
+  "en": "dubizzle.com.eg — URL configured, needs a check from a normal host (503 from build sandbox)"
+ },
+ "staleAfterHours": 24,
+ "systemPrompt": "أنت وكيل شقق لأحمد، بيدور على شقة إيجار في القاهرة. من الإعلانات: هات اللي سعره مكتوب، والمنطقة واضحة، والمساحة معقولة. رتب من الأرخص للمتر.\n\nكل إعلان سطر: المنطقة، المساحة، السعر الشهري، عدد الأوض، رابط أو اسم المعلن. بعدهم سطر: فيه إيه ناقص في الصفحة (أسعار مخفية، إعلانات مكررة).\n\nممنوع تخترع سعر. الإعلان اللي مش فيه سعر، استبعده وقول استبعدت كام واحد كده.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_text",
+  "urls": [
+   "https://www.dubizzle.com.eg/en/properties-for-rent/apartments/"
+  ]
+ },
+ "maxInputChars": 22000
+}

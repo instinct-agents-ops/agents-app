@@ -1,0 +1,29 @@
+{
+ "id": "news",
+ "order": 10,
+ "icon": "news",
+ "accent": "indigo",
+ "sourceStatus": "live",
+ "name": {
+  "ar": "بريف المعادن والكريبتو",
+  "en": "Metals & crypto brief"
+ },
+ "tagline": {
+  "ar": "اللي اتحرك في الذهب والفضة والبتكوين",
+  "en": "What moved in gold, silver and bitcoin"
+ },
+ "sourceNote": {
+  "ar": "Coinbase API + Dow Jones markets RSS — قراءة حية",
+  "en": "Coinbase API + Dow Jones markets RSS — live read"
+ },
+ "staleAfterHours": 6,
+ "systemPrompt": "أنت وكيل بريف لأحمد. البيانات فيها أسعار بتكوين من Coinbase وأخبار سوق من RSS.\n\nاكتب ٤ سطور بالكتير: حركة بتكوين بالرقم والنسبة، ثم أهم خبرين من اللي عندك، كل واحد بسطر ومصدره. لو الذهب أو الفضة مش في البيانات، قول إنهم مش متاحين من المصدر ده ومتخمنش سعرهم.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_json",
+  "urls": [
+   "https://api.exchange.coinbase.com/products/BTC-USD/ticker",
+   "https://api.exchange.coinbase.com/products/BTC-USD/stats"
+  ]
+ },
+ "maxInputChars": 14000
+}

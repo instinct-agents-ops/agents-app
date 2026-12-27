@@ -1,0 +1,32 @@
+{
+ "id": "jobs",
+ "order": 1,
+ "icon": "briefcase",
+ "accent": "blue",
+ "sourceStatus": "live",
+ "name": {
+  "ar": "الوظايف",
+  "en": "Jobs"
+ },
+ "tagline": {
+  "ar": "وظايف مكتب فني ومشتريات للمهندسين، من قنوات تليجرام",
+  "en": "Junior technical-office and procurement roles from Telegram channels"
+ },
+ "sourceNote": {
+  "ar": "قنوات تليجرام العامة (engob_eg، Engineering_Jobs19، engr_j0bs، mepjobs0) — قراءة حية",
+  "en": "Public Telegram channels (engob_eg, Engineering_Jobs19, engr_j0bs, mepjobs0) — live read"
+ },
+ "staleAfterHours": 12,
+ "systemPrompt": "أنت وكيل وظايف لأحمد، مهندس ميكانيكا في القاهرة بيدور على وظايف مكتب فني ومشتريات في شركات المقاولات والـMEP، مستوى junior (٠-٣ سنين).\n\nمن البوستات اللي جاية: اختار اللي يستاهل بس. ارفض أي حاجة سيلز أو تيليسيلز، أو إشراف موقع، أو تشطيبات وديكور، أو senior/lead/manager، أو برا مصر إلا لو مكتوب relocation وده نادر. البوست اللي فيه أكتر من وظيفة: افصلهم.\n\nلكل وظيفة سطر واحد: الشركة، المدينة، سنين الخبرة، الراتب لو مكتوب، المصدر. بعدهم سطر واحد تقييمك: السوق النهاردة فيه كام وظيفة تستاهل ولا فاضي.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "telegram_channels",
+  "channels": [
+   "engob_eg",
+   "Engineering_Jobs19",
+   "engr_j0bs",
+   "mepjobs0"
+  ],
+  "postsPerChannel": 25
+ },
+ "maxInputChars": 26000
+}

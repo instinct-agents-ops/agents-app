@@ -1,0 +1,28 @@
+{
+ "id": "cinema",
+ "order": 5,
+ "icon": "film",
+ "accent": "rose",
+ "sourceStatus": "live",
+ "name": {
+  "ar": "سينما ومسلسلات",
+  "en": "Cinema & series"
+ },
+ "tagline": {
+  "ar": "اللي نازل النهاردة في السينما واللي بيتباع",
+  "en": "What is showing and selling today"
+ },
+ "sourceNote": {
+  "ar": "elcinema.com — قراءة حية",
+  "en": "elcinema.com — live read"
+ },
+ "staleAfterHours": 24,
+ "systemPrompt": "أنت وكيل سينما لأحمد في القاهرة. من الصفحة: اللي نازل دلوقتي، وأي حاجة جديدة اتضافت. اذكر الاسم والتقييم لو موجود.\n\nأقصى ٦ عناوين، كل واحد سطر. بعدهم سطر واحد: فيه حاجة تستاهل تذكرة ولا لأ، وليه.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "source": {
+  "type": "http_text",
+  "urls": [
+   "https://elcinema.com/"
+  ]
+ },
+ "maxInputChars": 20000
+}

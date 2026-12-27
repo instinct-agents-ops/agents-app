@@ -5,6 +5,7 @@ import { loadAgents, getAgent, publicAgent } from './lib/agents.js';
 import { runAgent, isBusy } from './lib/runner.js';
 import { llmStatus } from './lib/llm.js';
 import { getAgentState, lastResult } from './lib/store.js';
+import { dashboard } from './lib/dash.js';
 
 const ROOT = import.meta.dirname;
 const PUBLIC = path.join(ROOT, 'public');
@@ -85,6 +86,10 @@ const server = http.createServer(async (req, res) => {
         list.push(publicAgent(a, state));
       }
       return json(res, 200, { agents: list });
+    }
+
+    if (p === '/api/dash' && req.method === 'GET') {
+      return json(res, 200, await dashboard());
     }
 
     const m = p.match(/^\/api\/agents\/([a-z0-9_-]+)(\/run)?$/i);

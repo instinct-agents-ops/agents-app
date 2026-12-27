@@ -53,7 +53,7 @@ function svgChart(points, levels, w = 320, h = 130) {
     const y = sy(l.value).toFixed(1);
     const col = l.tone === 'up' ? '#3ddc97' : l.tone === 'down' ? '#ff8787' : '#5a6472';
     return '<line x1="' + pad.l + '" x2="' + (w - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="' + col + '" stroke-width="1" stroke-dasharray="3 3" opacity=".65"/>' +
-      '<text x="4" y="' + (Number(y) - 3) + '" fill="#98a2b3" font-size="8" text-anchor="start">' + esc(l.label) + '</text>';
+      '<text x="' + (pad.l - 6) + '" y="' + (Number(y) - 3) + '" fill="#98a2b3" font-size="8" text-anchor="end" direction="ltr">' + esc(l.label) + '</text>';
   }).join('');
   return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="شارت بيتكوين">' +
     '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3ddc97" stop-opacity=".28"/><stop offset="100%" stop-color="#3ddc97" stop-opacity="0"/></linearGradient></defs>' +

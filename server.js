@@ -6,6 +6,7 @@ import { runAgent, isBusy } from './lib/runner.js';
 import { llmStatus } from './lib/llm.js';
 import { getAgentState, lastResult } from './lib/store.js';
 import { dashboard } from './lib/dash.js';
+import { startFeedRefresh } from './lib/deskfeed.js';
 
 const ROOT = import.meta.dirname;
 const PUBLIC = path.join(ROOT, 'public');
@@ -128,6 +129,8 @@ const server = http.createServer(async (req, res) => {
     return json(res, 500, { error: String(err.message || err) });
   }
 });
+
+startFeedRefresh();
 
 server.listen(PORT, '0.0.0.0', () => {
   const s = llmStatus();

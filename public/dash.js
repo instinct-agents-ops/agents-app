@@ -82,7 +82,7 @@ function sparkline(values, w, h) {
 function feedNote(meta) {
   if (!meta) return '';
   const bits = [];
-  if (meta.generatedAt) bits.push('الفيد بتاريخ ' + esc(String(meta.generatedAt).slice(0, 16).replace('T', ' ')));
+  if (meta.generatedAt) bits.push('الفيد بتاريخ <span class="ltrnum">' + esc(String(meta.generatedAt).slice(0, 16).replace('T', ' ')) + '</span>');
   if (meta.stale) bits.push('قديم');
   if (meta.fetchError) bits.push('آخر سحب فشل: ' + esc(meta.fetchError));
   return bits.length ? '<p style="margin:8px 0 0;color:var(--muted);font-size:11.5px">' + bits.join(' · ') + '</p>' : '';
@@ -148,23 +148,23 @@ function render() {
     a && a.ok
       ? '<div class="grid2">' +
         '<div class="kv"><div class="k">الرصيد</div><div class="v" id="acctBal">' + nf(a.data.balance) + '</div></div>' +
-        '<div class="kv"><div class="k">صافي R</div><div class="v ' + (a.data.netR >= 0 ? 'up' : 'down') + '">' + nf(a.data.netR) + '</div></div></div>' +
+        '<div class="kv"><div class="k">صافي R</div><div class="v ' + (a.data.netR >= 0 ? 'up' : 'down') + '"><span class="ltrnum">' + nf(a.data.netR) + '</span></div></div></div>' +
         '<div class="legend"><span class="tag">بدأ بـ ' + nf(a.data.start) + '</span><span class="tag">' + a.data.trades.length + ' صفقة</span>' +
         (a.data.winRate != null ? '<span class="tag">فوز ' + Math.round(a.data.winRate * 100) + '%</span>' : '') + '</div>' +
         sparkline((a.data.equity || []).map(function (p) { return p.v; })) +
         '<ul class="list">' + (a.data.trades || []).slice(-6).reverse().map(function (t) {
           return '<li><span class="meta">' + esc(String(t.t || '').slice(0, 10)) + ' · ' + esc(t.symbol) + ' ' + esc(t.side) + '</span>' +
-            '<div class="txt">' + (t.r != null ? '<span class="' + (t.r >= 0 ? 'up' : 'down') + '">' + nf(t.r) + 'R</span>' : '') +
-            (t.pnl != null ? ' · ' + nf(t.pnl) + ' ' + esc(a.data.currency) : '') + '</div></li>';
+            '<div class="txt">' + (t.r != null ? '<span class="ltrnum ' + (t.r >= 0 ? 'up' : 'down') + '">' + nf(t.r) + 'R</span>' : '') +
+            (t.pnl != null ? ' · <span class="ltrnum">' + nf(t.pnl) + ' ' + esc(a.data.currency) + '</span>' : '') + '</div></li>';
         }).join('') + '</ul>' + feedNote(a.data.meta)
       : '<div class="empty">' + esc((a && a.error) || 'مفيش بيانات') + '<br><span style="font-size:11.5px">مش هيظهر خط ولا صفقات قبل ما فيد الديسك يوصل.</span></div>');
   html += card('desk', 'كولات المكتب', d && d.ok ? ((d.data.meta && d.data.meta.stale) ? 'قديم' : d.data.calls.length + ' كول') : 'مفيش مصدر', isOpen('desk'),
     d && d.ok
       ? '<ul class="list">' + d.data.calls.slice(-8).reverse().map(function (c) {
-          return '<li><span class="meta">' + esc(String(c.t || '').slice(0, 16).replace('T', ' ')) + ' · ' + esc(c.symbol) + ' · ' + esc(c.bias) + '</span>' +
+          return '<li><span class="meta">' + '<span class="ltrnum">' + esc(String(c.t || '').slice(0, 16).replace('T', ' ')) + '</span>' + ' · ' + esc(c.symbol) + ' · ' + esc(c.bias) + '</span>' +
             '<div class="txt">' + (c.entry != null ? 'دخول ' + nf(c.entry) + ' · ' : '') + (c.target != null ? 'هدف ' + nf(c.target) + ' · ' : '') +
             (c.invalidation != null ? 'إبطال ' + nf(c.invalidation) : '') + (c.status ? ' · ' + esc(c.status) : '') +
-            (c.r != null ? ' · <span class="' + (c.r >= 0 ? 'up' : 'down') + '">' + nf(c.r) + 'R</span>' : '') + '</div></li>';
+            (c.r != null ? ' · <span class="ltrnum ' + (c.r >= 0 ? 'up' : 'down') + '">' + nf(c.r) + 'R</span>' : '') + '</div></li>';
         }).join('') + '</ul>' + feedNote(d.data.meta)
       : '<div class="empty">' + esc((d && d.error) || 'مفيش بيانات') + '</div>');
 

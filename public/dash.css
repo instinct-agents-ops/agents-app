@@ -43,6 +43,7 @@ input[type=search]{flex:1;background:var(--card2);border:1px solid var(--line);c
 .list{list-style:none;margin:0;padding:0}
 .list li{border-top:1px solid var(--line);padding:10px 0;font-size:13px;color:#cbd3de}
 .list li:first-child{border-top:0}
+.ltrnum{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
 .list .meta{display:block;color:var(--muted);font-size:11px;margin-bottom:3px;font-variant-numeric:tabular-nums}
 .list .txt{white-space:pre-wrap;overflow-wrap:anywhere;max-height:5.2em;overflow:hidden;position:relative}
 .more{width:100%;margin-top:8px;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:11px;min-height:42px;font-family:inherit;font-size:13px}

@@ -3,7 +3,7 @@
  "order": 3,
  "icon": "home",
  "accent": "violet",
- "sourceStatus": "unverified",
+ "sourceStatus": "stub",
  "name": {
   "ar": "شقق للإيجار",
   "en": "Apartments"
@@ -13,16 +13,14 @@
   "en": "Rental listings with real prices"
  },
  "sourceNote": {
-  "ar": "dubizzle.com.eg — الرابط متظبط، محتاج تأكيد من سيرفر عادي (الموقع رد 503 من بيئة البناء)",
-  "en": "dubizzle.com.eg — URL configured, needs a check from a normal host (503 from build sandbox)"
+  "ar": "مفيش مصدر بعد: مواقع الإيجار في مصر كلها بترفض القراءة المباشرة",
+  "en": "No source yet: every Egyptian rental site refuses a plain fetch"
  },
  "staleAfterHours": 24,
- "systemPrompt": "أنت وكيل شقق ${OWNER}، بيدور على شقة إيجار في ${CITY}. من الإعلانات: هات اللي سعره مكتوب، والمنطقة واضحة، والمساحة معقولة. رتب من الأرخص للمتر.\n\nكل إعلان سطر: المنطقة، المساحة، السعر الشهري، عدد الأوض، رابط أو اسم المعلن. بعدهم سطر: فيه إيه ناقص في الصفحة (أسعار مخفية، إعلانات مكررة).\n\nممنوع تخترع سعر. الإعلان اللي مش فيه سعر، استبعده وقول استبعدت كام واحد كده.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "systemPrompt": "أنت وكيل شقق. مفيش مصدر بيانات متوصل، والمواقع اللي اتجربت كلها بترفض القراءة المباشرة.\n\nقول كده في سطر واحد، واذكر إن الوكيل ده محتاج مصدر قبل ما يشتغل.",
  "source": {
-  "type": "http_text",
-  "urls": [
-   "https://www.dubizzle.com.eg/en/properties-for-rent/apartments/"
-  ]
+  "type": "stub",
+  "note": "كل المواقع اللي اتجربت بترد بحجب آلي (dubizzle 503، nawy 403، aqarmap 403، olx 503، opensooq 410)"
  },
  "maxInputChars": 22000
 }

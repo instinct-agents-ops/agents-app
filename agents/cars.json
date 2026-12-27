@@ -3,7 +3,7 @@
  "order": 4,
  "icon": "car",
  "accent": "rose",
- "sourceStatus": "unverified",
+ "sourceStatus": "stub",
  "name": {
   "ar": "عربيات مستعملة",
   "en": "Used cars"
@@ -13,16 +13,14 @@
   "en": "Used listings with price and mileage"
  },
  "sourceNote": {
-  "ar": "hatla2ee.com — الرابط متظبط، الموقع رد 403 من بيئة البناء",
-  "en": "hatla2ee.com — URL configured, site returned 403 from build sandbox"
+  "ar": "مفيش مصدر بعد: مواقع العربيات المستعملة كلها بترفض القراءة المباشرة",
+  "en": "No source yet: every used-car site refuses a plain fetch"
  },
  "staleAfterHours": 24,
- "systemPrompt": "أنت وكيل عربيات مستعملة ${OWNER} في ${CITY}. من الإعلانات: هات اللي فيه سعر وسنة ومسافة مكتوبين. رتب بالأفضل قيمة (سعر مقابل سنة ومسافة).\n\nكل عربية سطر: الموديل، السنة، المسافة، السعر، المنطقة. بعدهم سطر: أي إعلان شكله مبالغ فيه أو ناقص بيانات.\n\nممنوع تخترع رقم.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "systemPrompt": "أنت وكيل عربيات مستعملة. مفيش مصدر بيانات متوصل، والمواقع اللي اتجربت كلها بترفض القراءة المباشرة.\n\nقول كده في سطر واحد، واذكر إن الوكيل ده محتاج مصدر قبل ما يشتغل.",
  "source": {
-  "type": "http_text",
-  "urls": [
-   "https://www.hatla2ee.com/en/car"
-  ]
+  "type": "stub",
+  "note": "hatla2ee 403، contactcars 403، olx 503، dubicars 404 — كلها حجب آلي"
  },
  "maxInputChars": 22000
 }

@@ -3,25 +3,25 @@
  "order": 12,
  "icon": "building",
  "accent": "lime",
- "sourceStatus": "unverified",
+ "sourceStatus": "live",
  "name": {
   "ar": "شركات البروب",
   "en": "Prop firms"
  },
  "tagline": {
-  "ar": "شروط التحديات والرسوم",
-  "en": "Challenge terms and fees"
+  "ar": "شروط التحدي والرسوم لشركة بروب",
+  "en": "Challenge rules and fees for a prop firm"
  },
  "sourceNote": {
-  "ar": "propfirmmatch.com — الرابط متظبط، محتاج تأكيد من سيرفر عادي",
-  "en": "propfirmmatch.com — URL configured, needs a check from a normal host"
+  "ar": "ftmo.com — شروط التحدي الرسمية، قراءة حية (شركة واحدة لحد ما نضيف غيرها)",
+  "en": "ftmo.com — official challenge objectives, live read (one firm so far)"
  },
  "staleAfterHours": 48,
- "systemPrompt": "أنت وكيل شركات بروب ${OWNER}. من الصفحة: أسماء الشركات، رسوم التحدي، حجم الحساب، هدف الربح، أقصى خسارة، وقاعدة السحب.\n\nكل شركة سطرين بالكتير. بعدهم سطر: أي شركة شروطها أوضح وأرخص، وأي شركة فيها شرط خطير (زي منع المتداولين من مصر). لو الشرط مش مكتوب، قول مش مكتوب.\n\nممنوع أي كلام تحفيزي أو خاتمة. لو البيانات قديمة قول عمرها. لو المصدر فشل قول إنه فشل ومتخمنش.",
+ "systemPrompt": "أنت وكيل شركات بروب. من الصفحة: اسم الشركة، حجم الحساب، هدف الربح، أقصى خسارة يومية، أقصى خسارة كلية، مدة التحدي، وقاعدة السحب.\n\nكل بند سطر. بعدهم سطر: أخطر شرط في نظرك، وليه. لو الشرط مش مكتوب على الصفحة، قول مش مكتوب ومتخمنش.",
  "source": {
   "type": "http_text",
   "urls": [
-   "https://propfirmmatch.com/prop-firms"
+   "https://ftmo.com/en/trading-objectives/"
   ]
  },
  "maxInputChars": 18000

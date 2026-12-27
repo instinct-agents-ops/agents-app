@@ -4,7 +4,7 @@ const connDot = connEl.querySelector('.dot');
 const connText = document.getElementById('connText');
 const tickEl = document.getElementById('tick');
 
-const state = { data: null, lastOk: null, open: new Set(['btc']), filter: 'all', q: '', showAll: 40, jobs: [] };
+const state = { data: null, lastOk: null, open: new Set(['btc', 'account']), filter: 'all', q: '', showAll: 40, jobs: [] };
 const prev = {};
 
 const nf = (n, d = 2) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -60,6 +60,32 @@ function svgChart(points, levels, w = 320, h = 130) {
     '<path d="' + area + '" fill="url(#g1)"/>' +
     '<path d="' + path + '" fill="none" stroke="#3ddc97" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>' +
     lines + '</svg>';
+}
+
+
+function sparkline(values, w, h) {
+  w = w || 320; h = h || 70;
+  if (!values || values.length < 2) return '';
+  const min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+  const span = max - min || 1;
+  const pts = values.map(function (v, i) {
+    const x = (i / (values.length - 1)) * (w - 4) + 2;
+    const y = h - 6 - ((v - min) / span) * (h - 14);
+    return x.toFixed(1) + ',' + y.toFixed(1);
+  });
+  const up = values[values.length - 1] >= values[0];
+  const col = up ? '#3ddc97' : '#ff8787';
+  return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-label="منحنى الحساب">' +
+    '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+}
+
+function feedNote(meta) {
+  if (!meta) return '';
+  const bits = [];
+  if (meta.generatedAt) bits.push('الفيد بتاريخ ' + esc(String(meta.generatedAt).slice(0, 16).replace('T', ' ')));
+  if (meta.stale) bits.push('قديم');
+  if (meta.fetchError) bits.push('آخر سحب فشل: ' + esc(meta.fetchError));
+  return bits.length ? '<p style="margin:8px 0 0;color:var(--muted);font-size:11.5px">' + bits.join(' · ') + '</p>' : '';
 }
 
 function rangeBar(r, price) {
@@ -118,10 +144,29 @@ function render() {
       : '<div class="empty">' + esc((j && j.error) || 'مفيش بيانات') + '</div>');
 
   const a = s.account, d = s.desk;
-  html += card('account', 'حساب الـ١٠٠ دولار', 'مفيش مصدر', isOpen('account'),
-    '<div class="empty">' + esc((a && a.error) || 'مفيش بيانات') + '<br><span style="font-size:11.5px">مش هيظهر خط ولا صفقات قبل ما السجل يتوصل بالسيرفر ده.</span></div>');
-  html += card('desk', 'كولات المكتب', 'مفيش مصدر', isOpen('desk'),
-    '<div class="empty">' + esc((d && d.error) || 'مفيش بيانات') + '</div>');
+  html += card('account', 'حساب الـ١٠٠ دولار', a && a.ok ? ((a.data.meta && a.data.meta.stale) ? 'قديم' : 'من سجل الديسك') : 'مفيش مصدر', isOpen('account'),
+    a && a.ok
+      ? '<div class="grid2">' +
+        '<div class="kv"><div class="k">الرصيد</div><div class="v" id="acctBal">' + nf(a.data.balance) + '</div></div>' +
+        '<div class="kv"><div class="k">صافي R</div><div class="v ' + (a.data.netR >= 0 ? 'up' : 'down') + '">' + nf(a.data.netR) + '</div></div></div>' +
+        '<div class="legend"><span class="tag">بدأ بـ ' + nf(a.data.start) + '</span><span class="tag">' + a.data.trades.length + ' صفقة</span>' +
+        (a.data.winRate != null ? '<span class="tag">فوز ' + Math.round(a.data.winRate * 100) + '%</span>' : '') + '</div>' +
+        sparkline((a.data.equity || []).map(function (p) { return p.v; })) +
+        '<ul class="list">' + (a.data.trades || []).slice(-6).reverse().map(function (t) {
+          return '<li><span class="meta">' + esc(String(t.t || '').slice(0, 10)) + ' · ' + esc(t.symbol) + ' ' + esc(t.side) + '</span>' +
+            '<div class="txt">' + (t.r != null ? '<span class="' + (t.r >= 0 ? 'up' : 'down') + '">' + nf(t.r) + 'R</span>' : '') +
+            (t.pnl != null ? ' · ' + nf(t.pnl) + ' ' + esc(a.data.currency) : '') + '</div></li>';
+        }).join('') + '</ul>' + feedNote(a.data.meta)
+      : '<div class="empty">' + esc((a && a.error) || 'مفيش بيانات') + '<br><span style="font-size:11.5px">مش هيظهر خط ولا صفقات قبل ما فيد الديسك يوصل.</span></div>');
+  html += card('desk', 'كولات المكتب', d && d.ok ? ((d.data.meta && d.data.meta.stale) ? 'قديم' : d.data.calls.length + ' كول') : 'مفيش مصدر', isOpen('desk'),
+    d && d.ok
+      ? '<ul class="list">' + d.data.calls.slice(-8).reverse().map(function (c) {
+          return '<li><span class="meta">' + esc(String(c.t || '').slice(0, 16).replace('T', ' ')) + ' · ' + esc(c.symbol) + ' · ' + esc(c.bias) + '</span>' +
+            '<div class="txt">' + (c.entry != null ? 'دخول ' + nf(c.entry) + ' · ' : '') + (c.target != null ? 'هدف ' + nf(c.target) + ' · ' : '') +
+            (c.invalidation != null ? 'إبطال ' + nf(c.invalidation) : '') + (c.status ? ' · ' + esc(c.status) : '') +
+            (c.r != null ? ' · <span class="' + (c.r >= 0 ? 'up' : 'down') + '">' + nf(c.r) + 'R</span>' : '') + '</div></li>';
+        }).join('') + '</ul>' + feedNote(d.data.meta)
+      : '<div class="empty">' + esc((d && d.error) || 'مفيش بيانات') + '</div>');
 
   app.innerHTML = html;
   wire();
